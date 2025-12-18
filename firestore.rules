@@ -1,0 +1,86 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function getRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && getRole() == 'admin';
+    }
+
+    function isDogOwner() {
+      return isSignedIn() && getRole() == 'dog owner';
+    }
+
+    function isBarangayRep() {
+      return isSignedIn() && getRole() == 'barangay representative';
+    }
+
+    function isRepForRecord(record) {
+      let userProfile = get(/databases/$(database)/documents/users/$(request.auth.uid));
+      // Ensure both the user profile and the record have a barangay to compare
+      return userProfile.exists && 'barangay' in userProfile.data && record != null && 'barangay' in record && userProfile.data.barangay == record.barangay;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && (isOwner(userId) || isAdmin() || isBarangayRep());
+      allow list: if true; // Allow listing for stats, but GET is protected.
+      allow create: if true;
+      allow update: if isOwner(userId) || isAdmin();
+    }
+
+    match /incidentReports/{incidentReportId} {
+      allow get: if isSignedIn();
+      allow list: if true; // Allow anyone to list/count for stats
+      allow create: if true;
+      allow update, delete: if isSignedIn() && (
+        get(/databases/$(database)/documents/incidentReports/$(incidentReportId)).data.reporterId == request.auth.uid ||
+        isAdmin() ||
+        (isBarangayRep() && isRepForRecord(get(/databases/$(database)/documents/incidentReports/$(incidentReportId)).data))
+      );
+    }
+     match /dogProfiles/{dogProfileId} {
+      allow read: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && (request.resource.data.ownerId == request.auth.uid || isAdmin() || isBarangayRep());
+      allow update: if (isDogOwner() && resource.data.ownerId == request.auth.uid) || isAdmin() || (isBarangayRep() && isRepForRecord(get(/databases/$(database)/documents/users/$(resource.data.ownerId)).data));
+      allow delete: if (isDogOwner() && resource.data.ownerId == request.auth.uid) || isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isAdmin() || resource.data.recipientId == request.auth.uid;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+      allow create: if true;
+    }
+
+    match /feedback/{feedbackId} {
+        allow create: if true;
+        allow read, list: if isAdmin();
+        allow update, delete: if false;
+    }
+
+     match /evaluations/{evaluationId} {
+        allow create: if true; // Allow anyone to submit an evaluation
+        allow read, list: if isAdmin(); // Only admins can read evaluations
+        allow delete: if isAdmin(); // Allow admins to delete
+        allow update: if false; // Evaluations are immutable
+    }
+
+    match /vaccinationRequests/{requestId} {
+      allow read, list, update, delete: if isAdmin();
+      allow create: if isDogOwner() && request.resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

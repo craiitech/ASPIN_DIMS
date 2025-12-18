@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "dog1",
+      "description": "A happy-looking Aspin dog with brown and white fur sitting in a garden.",
+      "imageUrl": "https://images.unsplash.com/photo-1593275497414-473e94a9152a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhc3BpbiUyMGRvZ3xlbnwwfHx8fDE3NjE4NzY4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "happy aspin"
+    },
+    {
+      "id": "dog2",
+      "description": "A small, fluffy white dog with pointy ears, looking curiously at the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGl0ZSUyMGRvZ3xlbnwwfHx8fDE3NjE4NzY4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fluffy white"
+    },
+    {
+      "id": "dog3",
+      "description": "A black and tan dog with floppy ears, lying down on a wooden floor.",
+      "imageUrl": "https://images.unsplash.com/photo-1580917959512-c929a13321b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxibGFjayUyMGRvZ3xlbnwwfHx8fDE3NjE4NzY4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black tan"
+    },
+    {
+      "id": "dog4",
+      "description": "A playful puppy with brindle fur chasing a ball in a park.",
+      "imageUrl": "https://images.unsplash.com/photo-1664286604095-0ef3117c248b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGF5ZnVsJTIwcHVwcHl8ZW58MHx8fHwxNzYxNzc4MzU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brindle puppy"
+    },
+    {
+      "id": "dog5",
+      "description": "An older, wise-looking dog with graying fur around its muzzle.",
+      "imageUrl": "https://images.unsplash.com/photo-1507270603269-dbbf5099b47c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxvbGQlMjBkb2d8ZW58MHx8fHwxNzYxODc2ODExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old dog"
+    },
+    {
+      "id": "dog6",
+      "description": "A medium-sized dog with short golden fur, standing proudly.",
+      "imageUrl": "https://images.unsplash.com/photo-1523480717984-24cba35ae1ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBkb2d8ZW58MHx8fHwxNzYxODc2ODExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "golden retriever"
+    }
+  ]
+}

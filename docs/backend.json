@@ -1,0 +1,635 @@
+
+{
+  "entities": {
+    "DogProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DogProfile",
+      "type": "object",
+      "description": "Represents a dog's profile with detailed information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the dog profile."
+        },
+        "petRegistrationNumber": {
+          "type": "string",
+          "description": "Unique Pet Registration Number (PRN) for the dog (e.g., A-001)."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who owns the dog."
+        },
+        "mainPhotoUrl": {
+          "type": "string",
+          "description": "URL of the dog's main photo."
+        },
+        "photoUrls": {
+          "type": "array",
+          "description": "An array of URLs for the dog's photos.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "breed": {
+          "type": "string",
+          "description": "The breed of the dog."
+        },
+        "dateOfBirth": {
+            "type": "string",
+            "format": "date",
+            "description": "The dog's date of birth."
+        },
+        "animalColor": {
+          "type": "string",
+          "description": "The color and markings of the dog."
+        },
+        "weight": {
+          "type": "number",
+          "description": "The weight of the dog in kilograms."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the dog."
+        },
+        "gender": {
+          "type": "string",
+          "description": "The gender of the dog.",
+          "enum": ["Male", "Female"]
+        },
+        "isNeutered": {
+            "type": "boolean",
+            "description": "Indicates if the dog is neutered or spayed.",
+            "default": false
+        },
+        "isPregnant": {
+          "type": "boolean",
+          "description": "Indicates if a female dog is pregnant. Only applicable if gender is 'Female'."
+        },
+        "isLactating": {
+          "type": "boolean",
+          "description": "Indicates if a female dog is lactating. Only applicable if gender is 'Female'."
+        },
+        "habitat": {
+          "type": "string",
+          "description": "The dog's primary habitat.",
+          "enum": ["Confined", "Roaming"]
+        },
+        "petOrigin": {
+          "type": "string",
+          "description": "The origin of the pet.",
+          "enum": ["Local", "Other"]
+        },
+        "petOriginOther": {
+          "type": "string",
+          "description": "Specifies the origin if 'Other' is selected."
+        },
+        "ownershipType": {
+          "type": "string",
+          "description": "The type of ownership.",
+          "enum": ["Household", "Community", "Others"]
+        },
+        "ownershipTypeOther": {
+          "type": "string",
+          "description": "Specifies the ownership type if 'Others' is selected."
+        },
+        "tagType": {
+          "type": "string",
+          "description": "The type of tag the dog has.",
+          "enum": ["Collar", "Ear Tag", "Microchip", "Tattoo"]
+        },
+        "tagNumber": {
+          "type": "string",
+          "description": "The number on the tag, if applicable."
+        },
+        "contactWithOtherAnimals": {
+          "type": "string",
+          "description": "The dog's level of contact with other animals.",
+          "enum": ["None", "With other pets", "With stray animals"]
+        },
+        "qrCode": {
+          "type": "string",
+          "description": "The unique QR code associated with the dog."
+        },
+        "qrCodePrinted": {
+          "type": "boolean",
+          "description": "Indicates if the QR code has been printed by an admin."
+        },
+        "isVaccinated": {
+            "type": "boolean",
+            "description": "Indicates if the dog has any vaccinations."
+        },
+        "isDeceased": {
+          "type": "boolean",
+          "description": "Indicates if the dog is marked as deceased.",
+          "default": false
+        },
+        "dateDeceased": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the dog was marked as deceased."
+        },
+        "vaccinationRecords": {
+          "type": "array",
+          "description": "An array of vaccination records.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "vaccine": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "veterinarian": {
+                "type": "string"
+              },
+              "vaccineStockNumber": {
+                "type": "string"
+              },
+              "vaccinationRemarks": {
+                "type": "string"
+              }
+            },
+            "required": ["vaccine", "date"]
+          }
+        },
+        "validatedBy": {
+            "type": "string",
+            "description": "The name of the admin/technician who validated the registration."
+        }
+      },
+      "if": {
+        "properties": { "gender": { "const": "Male" } }
+      },
+      "then": {
+        "properties": {
+          "isPregnant": { "const": false },
+          "isLactating": { "const": false }
+        },
+        "description": "If the dog is Male, isPregnant and isLactating must be false."
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "petOrigin": { "const": "Other" } }
+          },
+          "then": {
+            "required": ["petOriginOther"],
+            "description": "If petOrigin is 'Other', then petOriginOther must be provided."
+          }
+        },
+        {
+          "if": {
+            "properties": { "ownershipType": { "const": "Others" } }
+          },
+          "then": {
+            "required": ["ownershipTypeOther"],
+            "description": "If ownershipType is 'Others', then ownershipTypeOther must be provided."
+          }
+        },
+        {
+          "if": {
+            "properties": { "isDeceased": { "const": true } }
+          },
+          "then": {
+            "required": ["dateDeceased"]
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "petRegistrationNumber",
+        "ownerId",
+        "name",
+        "mainPhotoUrl",
+        "photoUrls",
+        "breed",
+        "dateOfBirth",
+        "gender",
+        "isNeutered",
+        "animalColor",
+        "weight",
+        "qrCode",
+        "isVaccinated"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "clientBirthday": {
+          "type": "string",
+          "format": "date",
+          "description": "The user's date of birth."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "User's phone number."
+        },
+        "address": {
+          "type": "string",
+          "description": "User's detailed street address."
+        },
+        "city": {
+            "type": "string",
+            "description": "The town or city where the user resides."
+        },
+        "barangay": {
+            "type": "string",
+            "description": "The barangay where the user resides."
+        },
+         "province": {
+            "type": "string",
+            "description": "The province where the user resides."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user.",
+          "enum": [
+            "admin",
+            "dog owner",
+            "barangay representative"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the user profile was created."
+        },
+        "organizationName": {
+            "type": "string",
+            "description": "The name of the admin's organization."
+        },
+        "organizationAddress": {
+            "type": "string",
+            "description": "The address of the admin's organization."
+        },
+        "organizationPhoneNumber": {
+            "type": "string",
+            "description": "The phone number of the admin's organization."
+        },
+        "organizationLogoUrl": {
+            "type": "string",
+            "description": "The URL of the admin organization's logo."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name",
+        "role",
+        "createdAt",
+        "city",
+        "barangay",
+        "province"
+      ]
+    },
+    "IncidentReport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "IncidentReport",
+      "type": "object",
+      "description": "Represents an incident report related to a dog.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the incident report."
+        },
+        "dogId": {
+          "type": "string",
+          "description": "Optional reference to the DogProfile involved in the incident. (Relationship: DogProfile 1:N IncidentReport)"
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who reported the incident. (Relationship: UserProfile 1:N IncidentReport)"
+        },
+        "incidentType": {
+          "type": "string",
+          "description": "Type of incident (e.g., lost dog, found dog, accident, abused dog, biting incident)."
+        },
+        "incidentPhotoUrls": {
+            "type": "array",
+            "description": "Array of URLs for photos taken for the incident report.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the incident."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location where the incident occurred (manual address or description)."
+        },
+        "locationCoordinates": {
+          "type": "string",
+          "description": "GPS coordinates of the incident location."
+        },
+        "nearestLandmark": {
+          "type": "string",
+          "description": "Nearest landmark to the incident location."
+        },
+        "reportDate": {
+          "type": "string",
+          "description": "Date and time when the incident was reported.",
+          "format": "date-time"
+        },
+        "reporterContact": {
+          "type": "string",
+          "description": "Contact number of the person reporting the incident."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the incident report.",
+          "enum": [
+            "Open",
+            "In Progress",
+            "Closed",
+            "Verified",
+            "For further verification"
+          ]
+        },
+        "verificationMode": {
+          "type": "string",
+          "description": "The method used by the admin to verify the report (e.g., 'Call', 'Text')."
+        },
+        "verificationNotes": {
+          "type": "string",
+          "description": "Notes entered by the admin during the verification process."
+        }
+      },
+      "required": [
+        "id",
+        "reporterId",
+        "incidentType",
+        "description",
+        "location",
+        "reportDate",
+        "status",
+        "reporterContact"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the notification."
+        },
+        "recipientId": {
+          "type": "string",
+          "description": "The UID of the user who should receive this notification."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The UID of the user who triggered this notification."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of notification.",
+          "enum": ["new_user", "new_dog", "new_incident", "incident_update", "vaccination_request"]
+        },
+        "message": {
+          "type": "string",
+          "description": "The notification message."
+        },
+        "link": {
+          "type": "string",
+          "description": "A URL to navigate to when the notification is clicked."
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates if the notification has been read."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the notification was created."
+        }
+      },
+      "required": [
+        "id",
+        "recipientId",
+        "senderId",
+        "type",
+        "message",
+        "isRead",
+        "createdAt"
+      ]
+    },
+     "Feedback": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Feedback",
+      "type": "object",
+      "description": "Represents user feedback for the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the feedback submission."
+        },
+        "rating": {
+          "type": "number",
+          "description": "A star rating from 1 to 5.",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "comment": {
+          "type": "string",
+          "description": "The user's detailed feedback or comment."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who submitted the feedback, or 'anonymous'."
+        },
+        "userRole": {
+          "type": "string",
+          "description": "The role of the user (e.g., 'admin', 'dog owner', 'guest')."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the feedback was submitted."
+        }
+      },
+      "required": [
+        "id",
+        "rating",
+        "comment",
+        "userId",
+        "userRole",
+        "submittedAt"
+      ]
+    },
+    "VaccinationRequest": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "VaccinationRequest",
+        "type": "object",
+        "description": "Represents a request for vaccination from a dog owner.",
+        "properties": {
+            "id": { "type": "string", "description": "Unique identifier for the request." },
+            "ownerId": { "type": "string", "description": "UID of the dog owner making the request." },
+            "ownerName": { "type": "string", "description": "Name of the dog owner." },
+            "ownerContact": { "type": "string", "description": "Contact number of the dog owner." },
+            "dogs": {
+                "type": "array",
+                "description": "Array of dogs included in the vaccination request.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "dogId": { "type": "string" },
+                        "dogName": { "type": "string" }
+                    },
+                    "required": ["dogId", "dogName"]
+                }
+            },
+            "requestDate": { "type": "string", "format": "date-time", "description": "Timestamp of when the request was made." },
+            "status": {
+                "type": "string",
+                "description": "The current status of the vaccination request.",
+                "enum": ["Pending", "Scheduled", "Completed", "Cancelled"]
+            },
+            "scheduleDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The scheduled date for the vaccination, set by an admin."
+            },
+            "completionDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The date the vaccination was marked as completed."
+            },
+            "cancellationReason": {
+                "type": "string",
+                "description": "The reason for cancellation, entered by an admin."
+            }
+        },
+        "required": ["id", "ownerId", "ownerName", "ownerContact", "dogs", "requestDate", "status"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. The 'userId' parameter is the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/dogProfiles/{dogProfileId}",
+        "definition": {
+          "entityName": "DogProfile",
+          "schema": {
+            "$ref": "#/backend/entities/DogProfile"
+          },
+          "description": "Stores all dog profiles in a single root collection. The 'ownerId' field within each document MUST match the UID of the authenticated user to enforce ownership.",
+          "params": [
+            {
+              "name": "dogProfileId",
+              "description": "Unique identifier for the dog profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/incidentReports/{incidentReportId}",
+        "definition": {
+          "entityName": "IncidentReport",
+          "schema": {
+            "$ref": "#/backend/entities/IncidentReport"
+          },
+          "description": "Stores all incident reports in a single root collection. The 'reporterId' is stored within the incident report document to identify the creator.",
+          "params": [
+            {
+              "name": "incidentReportId",
+              "description": "Unique identifier for the incident report."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "Stores notifications for users.",
+          "params": [
+            {
+              "name": "notificationId",
+              "description": "Unique identifier for the notification."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/feedback/{feedbackId}",
+        "definition": {
+          "entityName": "Feedback",
+          "schema": {
+            "$ref": "#/backend/entities/Feedback"
+          },
+          "description": "Stores user feedback submissions.",
+          "params": [
+            {
+              "name": "feedbackId",
+              "description": "Unique identifier for the feedback submission."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vaccinationRequests/{requestId}",
+        "definition": {
+          "entityName": "VaccinationRequest",
+          "schema": {
+            "$ref": "#/backend/entities/VaccinationRequest"
+          },
+          "description": "Stores vaccination requests from dog owners.",
+          "params": [
+            {
+              "name": "requestId",
+              "description": "Unique identifier for the vaccination request."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure has been refactored to use root-level collections for `dogProfiles` and `incidentReports`. This is to align with the application's queries that perform `collectionGroup` lookups across all dogs and incidents, which were previously failing due to restrictive path-based security rules. This flatter structure simplifies security rules and makes global queries (like counting all dogs or AI recognition) possible while still enforcing ownership via a `ownerId` field within each document."
+  }
+}

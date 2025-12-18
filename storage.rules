@@ -1,0 +1,44 @@
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Admins can upload their organization logo
+    // The file must be named after their UID.
+    match /logos/{userId}.webp {
+      allow read: if true;
+      allow write: if isOwner(userId);
+    }
+    
+    // Any signed-in user can upload an incident photo.
+    // We don't have strict rules here as they are tied to a report
+    // which has its own security.
+    match /incidents/{imageId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+    }
+
+    // A dog's owner or an admin can upload photos for a dog.
+    // The path includes a unique dogId.
+    match /dog-photos/{userId}/{imageName} {
+      allow read: if true;
+      allow write: if isOwner(userId) || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Fallback: Deny all other writes to storage
+    match /{allPaths=**} {
+      allow read: if true; // Generally allow reads for public content
+      allow write: if false;
+    }
+  }
+}
